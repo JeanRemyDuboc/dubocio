@@ -21,7 +21,7 @@ const alternatePath = translationUrl ?? staticTranslations.get(pathname) ?? (isF
   <li><a href={isFrench ? '/fr/a-propos' : '/about'} class="block pl-3">{isFrench ? 'À propos' : 'About'}</a></li>
   <li><a href={isFrench ? '/fr/blog' : '/blog'} class="block pl-3">{isFrench ? 'Articles' : 'Articles'}</a></li>
   <li class="ml-auto">
-    <a href={alternatePath} class="block pl-3" lang={isFrench ? 'en' : 'fr'}>
+    <a href={alternatePath} class="block pl-3 text-sm" lang={isFrench ? 'en' : 'fr'}>
       {isFrench ? 'English' : 'Français'}
     </a>
   </li>

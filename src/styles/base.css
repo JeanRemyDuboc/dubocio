@@ -4,14 +4,13 @@
 
 @layer base {
   body {
-    @apply bg-blue-50;
   }
   
   .page {    
     @apply flex;
     @apply flex-col;
     @apply border-t-8;
-    @apply border-blue-300;
+    @apply border-gray-600;
     @apply min-h-screen;
     @apply pb-one;
   }
