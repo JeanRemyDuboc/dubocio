@@ -34,12 +34,8 @@
     @apply underline;
   }
 
-  content p a {
+  content a {
     @apply underline;
-  }
-
-  content p a:hover {
-    @apply text-blue-600;
   }
 
   content h1 {
@@ -90,5 +86,14 @@
     @apply flex;
     @apply justify-center;
     @apply items-center;
+  }
+
+  .pills {
+      ul {
+        @apply list-none m-0 py-half px-0;
+      }
+      li {
+        @apply px-1 py-0.5 rounded-md text-gray-700 text-sm text-nowrap border border-gray-300 inline;
+      }
   }
 }
