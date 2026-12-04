@@ -1,8 +1,29 @@
 ---
+const {translationUrl} = Astro.props
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/'
+const isFrench = pathname === '/fr' || pathname.startsWith('/fr/')
+const staticTranslations = new Map([
+  ['/', '/fr'],
+  ['/about', '/fr/about'],
+  ['/now', '/fr/now'],
+  ['/blog', '/fr/blog'],
+  ['/fr', '/'],
+  ['/fr/about', '/about'],
+  ['/fr/now', '/now'],
+  ['/fr/blog', '/blog'],
+])
+const fallbackEnglishPath = isFrench ? pathname.replace(/^\/fr(?=\/|$)/, '') || '/' : pathname
+const alternatePath = translationUrl ?? staticTranslations.get(pathname) ?? (isFrench ? fallbackEnglishPath : `/fr${pathname}`)
 ---
 <nav>
 <ul class="flex pb-quarter">
-  <li><a href="/" class="block pr-1">Home+About</a></li>
-  <li><a href="/blog" class="block pl-3">Articles</a></li>
+  <li><a href={isFrench ? '/fr' : '/'} class="block pr-1">{isFrench ? 'Accueil' : 'Home'}</a></li>
+  <li><a href={isFrench ? '/fr/about' : '/about'} class="block pl-3">{isFrench ? 'À propos' : 'About'}</a></li>
+  <li><a href={isFrench ? '/fr/blog' : '/blog'} class="block pl-3">{isFrench ? 'Articles' : 'Articles'}</a></li>
+  <li class="ml-auto">
+    <a href={alternatePath} class="block pl-3" lang={isFrench ? 'en' : 'fr'}>
+      {isFrench ? 'English' : 'Français'}
+    </a>
+  </li>
 </ul> 
 </nav> 

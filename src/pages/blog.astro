@@ -3,9 +3,10 @@ import BaseLayout from '../layouts/Layout.astro'
 const allPosts = await Astro.glob('../pages/blog/*.mdx')
 const sortedPosts = allPosts.sort((a, b) => Date.parse(b.frontmatter.pubDate) - Date.parse(a.frontmatter.pubDate))
 const pageTitle = "Articles"
+const isFrench = Astro.url.pathname === '/fr' || Astro.url.pathname.startsWith('/fr/')
 ---
 
-<BaseLayout title={pageTitle}>
+<BaseLayout title={isFrench ? 'Articles' : pageTitle}>
   <h1>Articles</h1>
   {sortedPosts.map((post) => 
     <h2 class="pb-0">

@@ -1,0 +1,147 @@
+---
+layout: ../../../layouts/BlogLayout.astro
+title: "Comprendre les variables et les constantes en JavaScript (ES6)"
+pubDate: 2022-12-27
+translationUrl: /blog/es6_variables_constants
+---
+
+Les anciennes versions de JavaScript avaient un problème. Entre le *hoisting* et les déclarations de variables ambiguës, la gestion des données dans le code pouvait vite devenir compliquée.
+Heureusement, ES6 nous a apporté de nouvelles façons de gérer correctement variables et constantes.
+Voyons comment cela fonctionne et comment mieux organiser nos variables.
+
+## Variables non déclarées : à éviter !
+
+Le premier problème, c'est qu'une variable créée sans être déclarée devient par défaut une variable globale.
+Voici un exemple avec des fonctions :
+
+```javascript
+function declareVar() {
+  test = "test";
+}
+
+function declareVar2() {
+  test = "test 2";
+}
+
+declareVar();
+console.log(test);// Renvoie "test"
+
+declareVar2();
+console.log(test);// Renvoie "test 2"
+```
+
+Nous venons de créer une variable globale `test`, visible partout, en dehors de la fonction `declareVar()`.
+`declareVar2()` modifiera cette même variable : ce n'est pas forcément le résultat souhaité.
+
+Nous pouvons obliger JavaScript à vérifier les déclarations de variables en activant le mode strict :
+
+```javascript
+'use strict';
+test = "test";
+```
+
+Le code déclenchera alors l'erreur suivante, pour nous protéger de nous-mêmes :
+
+    ReferenceError: num is not defined
+
+Mais même en prenant soin de déclarer explicitement les variables, d'autres problèmes subsistent.
+
+## `var` : une déclaration de variable ambiguë
+
+Le deuxième problème, c'est que même si nous déclarons correctement une variable avec `var`, nous pouvons la déclarer de nouveau plus tard. Cela n'aide pas à garder des noms cohérents et peut rendre le code très difficile à déboguer :
+
+```javascript
+var num = 100;
+// Autre code...
+var num = 200;
+```
+
+Dans le code ci-dessus, on ne sait pas clairement si nous attribuons une nouvelle valeur à une variable existante (auquel cas la redéclarer est une erreur) ou si nous déclarons une nouvelle variable du même nom (deux variables homonymes ? C'est la recette du désastre). Dans les deux cas, c'est une mauvaise idée.
+
+La portée des variables pose aussi problème. Si nous créons une variable dans un bloc, elle peut déborder de ce bloc :
+
+```javascript
+console.log(msg);// Cette variable est visible en dehors de la boucle
+for(var i = 0; i < 3; i++) {
+	var msg = "Hello world";
+}
+```
+
+À cause du *hoisting*, `msg`, déclarée à l'intérieur de la boucle `for`, reste visible en dehors de la boucle, même avant sa déclaration. Ce n'est pas idéal.
+
+Voyons les solutions proposées par ES6.
+
+## De meilleures alternatives : `const` et `let`
+
+### `let` permet de déclarer des variables de façon plus claire et plus sûre
+
+Tout d'abord, avec `let`, il est impossible de déclarer deux fois la même variable dans une même portée :
+
+```javascript
+let num = 100;
+// Autre code...
+let num = 200;
+```
+
+Cela déclenche l'erreur suivante :
+
+    SyntaxError: Identifier 'num' has already been declared
+
+Les variables déclarées avec `let` ont également une portée de bloc. Elles ne sont donc pas accessibles en dehors du bloc de code où elles ont été déclarées (entre accolades `{` et `}`).
+Ce code :
+
+```javascript
+for(var i = 0; i < 3; i++) {
+  let msg2 = "Hello world";
+}
+console.log(msg2);
+```
+
+ne fonctionnera pas et déclenchera une `ReferenceError` (`msg2 is not defined`), car `msg2` n'existe qu'à l'intérieur du bloc de la boucle.
+
+La variable n'est pas non plus accessible avant sa déclaration :
+
+```javascript
+for(var i = 0; i < 3; i++) {
+  console.log(msg2);
+  let msg2 = "Hello world";
+}
+```
+
+Ce code déclenchera également une `ReferenceError` (`Cannot access 'msg2' before initialization`) : `msg2` n'est pas encore initialisée.
+
+Il faut donc procéder de façon plus logique et accéder à la variable uniquement après sa déclaration, dans son propre bloc :
+
+```javascript
+for(var i = 0; i < 3; i++) {
+	let msg2 = "Hello world";
+	console.log(msg2);
+}
+```
+
+Plus propre, plus facile à lire et sans ambiguïté. Et voilà.
+
+### `const` sert à déclarer les valeurs qui ne doivent pas changer
+
+Parfois, il faut s'assurer que la valeur d'une variable ne change pas : elle doit être *immuable*.
+Dans ce cas, utilisez `const` plutôt que `let`. En fait, préférez `const` par défaut, sauf si vous devez absolument modifier la valeur de la variable au cours de l'exécution du programme.
+
+**Attention toutefois** : si votre constante référence un objet, vous pourrez quand même modifier les *propriétés* de cet objet, comme ci-dessous :
+
+```javascript
+const client = {name:"John", "number":234};
+client.name = "Sue"; // La valeur de client.name a changé
+```
+
+Pour rendre immuable la référence à un objet, utilisez `Object.freeze` :
+
+```javascript
+const client = Object.freeze({name:"John", "number":234});
+client.name = "Sue"; // Cette modification n'aura aucun effet
+console.log(client); // Affichera toujours {name: "John", number: 234}
+```
+
+Cela ne fonctionne qu'au premier niveau : si les propriétés de votre objet référencent d'autres objets, vous devrez aussi appliquer `Object.freeze` à chacun d'eux.
+
+Et voilà comment déclarer proprement des variables en ES6+.
+Dites-moi dans les commentaires comment vous gérez vos variables en JavaScript !

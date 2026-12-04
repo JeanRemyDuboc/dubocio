@@ -5,16 +5,17 @@ import Footer from '../components/Footer.astro'
 import '../styles/base.css'
 
 const {frontmatter} = Astro.props
-const formattedDate = new Date(frontmatter.pubDate).toLocaleDateString()
+const isFrench = Astro.url.pathname === '/fr' || Astro.url.pathname.startsWith('/fr/')
+const formattedDate = new Date(frontmatter.pubDate).toLocaleDateString(isFrench ? 'fr-FR' : 'en-GB')
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={isFrench ? 'fr' : 'en'}>
 	<Header title={frontmatter.title}/>
 	<body>
 		<div class="page">
 			<div class="content">
-			<Nav/>
+			<Nav translationUrl={frontmatter.translationUrl}/>
 				<content>
 					<h1>{frontmatter.title}</h1>
 					<p class="italic">Latest update: {formattedDate}</p>

@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/Layout.astro'
+const allPosts = await Astro.glob('./blog/*.mdx')
+const sortedPosts = allPosts.sort((a, b) => Date.parse(b.frontmatter.pubDate) - Date.parse(a.frontmatter.pubDate))
+---
+
+<BaseLayout title="Articles">
+  <h1>Articles</h1>
+  {sortedPosts.map((post) =>
+    <h2 class="pb-0">
+      <a href={post.url}>{post.frontmatter.title}</a>
+    </h2>
+    <p class="pb-half">{new Date(post.frontmatter.pubDate).toLocaleDateString('fr-FR')}</p>
+  )}
+</BaseLayout>

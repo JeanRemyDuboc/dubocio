@@ -1,4 +1,5 @@
 ---
+const isFrench = Astro.url.pathname === '/fr' || Astro.url.pathname.startsWith('/fr/')
 ---
 <footer class="mt-auto border-t-2 border-blue-100">
     <div class="content">
@@ -9,34 +10,34 @@
         <a href="https://medium.com/@jr.duboc" class="inline">
             <img src="/icons/medium.svg" class="w-7 inline"/> Medium 
         </a>
-        <button type="button" class="cookie-settings-trigger" data-open-cookie-settings>Cookie settings</button>
+        <button type="button" class="cookie-settings-trigger" data-open-cookie-settings>{isFrench ? 'Préférences de cookies' : 'Cookie settings'}</button>
     </div>
 </footer>
 
 <section class="cookie-banner" data-cookie-banner aria-labelledby="cookie-banner-title" hidden>
     <div data-cookie-summary>
-        <h2 id="cookie-banner-title">Your privacy choices</h2>
-        <p>We use essential storage to run this site. With your permission, Google Analytics helps us understand how the site is used.</p>
+        <h2 id="cookie-banner-title">{isFrench ? 'Vos choix de confidentialité' : 'Your privacy choices'}</h2>
+        <p>{isFrench ? 'Nous utilisons le stockage essentiel au fonctionnement du site. Avec votre accord, Google Analytics nous aide à comprendre comment le site est utilisé.' : 'We use essential storage to run this site. With your permission, Google Analytics helps us understand how the site is used.'}</p>
         <div class="cookie-actions">
-            <button type="button" data-reject-cookies>Reject optional</button>
-            <button type="button" data-manage-cookies aria-expanded="false">Manage preferences</button>
-            <button type="button" data-accept-cookies>Accept all</button>
+            <button type="button" data-reject-cookies>{isFrench ? 'Tout refuser sauf le nécessaire' : 'Reject optional'}</button>
+            <button type="button" data-manage-cookies aria-expanded="false">{isFrench ? 'Gérer mes choix' : 'Manage preferences'}</button>
+            <button type="button" data-accept-cookies>{isFrench ? 'Tout accepter' : 'Accept all'}</button>
         </div>
     </div>
     <div data-cookie-preferences hidden>
-        <h2>Cookie preferences</h2>
-        <p>Essential storage is always active. Choose whether to allow analytics storage.</p>
+        <h2>{isFrench ? 'Préférences de cookies' : 'Cookie preferences'}</h2>
+        <p>{isFrench ? 'Le stockage essentiel est toujours actif. Choisissez si vous autorisez le stockage à des fins d’analyse.' : 'Essential storage is always active. Choose whether to allow analytics storage.'}</p>
         <label>
             <input type="checkbox" checked disabled />
-            Essential (always active)
+            {isFrench ? 'Nécessaire (toujours actif)' : 'Essential (always active)'}
         </label>
         <label>
             <input type="checkbox" data-analytics-consent />
-            Analytics (Google Analytics)
+            {isFrench ? 'Statistiques (Google Analytics)' : 'Analytics (Google Analytics)'}
         </label>
         <div class="cookie-actions">
-            <button type="button" data-cancel-preferences>Cancel</button>
-            <button type="button" data-save-preferences>Save preferences</button>
+            <button type="button" data-cancel-preferences>{isFrench ? 'Annuler' : 'Cancel'}</button>
+            <button type="button" data-save-preferences>{isFrench ? 'Enregistrer mes choix' : 'Save preferences'}</button>
         </div>
     </div>
 </section>

@@ -5,10 +5,11 @@ import Footer from '../components/Footer.astro'
 import '../styles/base.css'
 
 const {frontmatter} = Astro.props
+const isFrench = Astro.url.pathname === '/fr' || Astro.url.pathname.startsWith('/fr/')
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={isFrench ? 'fr' : 'en'}>
 	<Header title={frontmatter.title}/>
 	<body>
 		<div class="page">

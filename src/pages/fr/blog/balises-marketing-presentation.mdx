@@ -1,0 +1,83 @@
+---
+layout: ../../../layouts/BlogLayout.astro
+title: "Que sont les balises marketing ? Présentation"
+pubDate: 2022-07-12
+translationUrl: /blog/marketing_tags
+---
+
+Les données sont une ressource précieuse. Elles peuvent nous apprendre beaucoup sur nos clients ! Nous pouvons les utiliser pour comprendre leurs besoins, créer des offres sur mesure, proposer des promotions et les inciter à cliquer et à acheter, etc.
+
+Mais d'où viennent toutes ces données ? Tout commence par les *balises de suivi* (ou *pixels de suivi*), de petits fragments de code placés sur un site de commerce en ligne, un blog ou une application mobile.
+
+Dans cet article, j'explique ce qu'est une balise marketing, comment elle fonctionne et comment l'utiliser au mieux.
+Nous n'entrerons pas dans les détails techniques, qui sont abordés dans d'autres articles.
+
+## Balise marketing, pixel de suivi… de quoi parle-t-on exactement ?
+
+Lorsque vous créez un site ou une application, il est important de comprendre vos utilisateurs afin d'améliorer constamment vos services. Pour cela, il faut répondre à quelques questions stratégiques : quelles sont les pages les plus consultées ? Quels produits sont les plus vus ? Quel est le taux de conversion de chaque appel à l'action de la page d'accueil ? Qu'en est-il de la page d'arrivée de notre dernière campagne Facebook ? Et ainsi de suite.
+
+**La balise marketing est la solution technique à ce besoin.** Les balises marketing (ou pixels) communiquent avec un système externe et lui envoient des informations sur les actions de chaque utilisateur (avec son consentement). En agrégeant les informations recueillies, on obtient une meilleure vision des tendances, des occasions à saisir et des points à améliorer. C'est toute la magie du marketing numérique.
+
+## Trois types de balises : analyser, promouvoir vos produits et mesurer vos conversions
+
+Je classe les balises marketing en trois grandes catégories :
+
+### 1. Mieux connaître vos utilisateurs grâce aux balises d'analytique
+
+Ces pixels marketing nous aident à comprendre qui visite nos sites et nos applications, et ce que ces personnes y font. [Google Analytics](https://analytics.google.com/analytics/web/) est l'un des outils les plus populaires, mais il en existe beaucoup d'autres :
+
+- [Adobe Analytics](https://www.adobe.com/uk/analytics/web-analytics.html) ;
+- [Oribi](https://oribi.io/) ;
+- [Matomo](https://matomo.org/) ;
+- etc.
+
+Imaginons qu'une cliente arrive sur notre page d'accueil et ajoute notre produit phare à son panier.
+Si nous avons installé la balise Google Analytics, dès le chargement de la page, **la balise se déclenche** et envoie une requête à Google Analytics : « Ding ding ! Votre site a une nouvelle visiteuse sur la page d'accueil ! », « Ding-ding ! Quelqu'un a ajouté un produit au panier », « Ding ! Une personne vient d'effectuer un achat », etc. Et voilà : nous collectons des données.
+
+Google Analytics suit par défaut les clics (après obtention du consentement des utilisateurs), ainsi que de nombreux autres événements. Consultez la documentation suivante pour les détails techniques :
+
+[Événements dans Google Analytics 4 (GA4)](https://support.google.com/tagmanager/answer/9442095)
+
+Vous pouvez configurer un événement personnalisé pour obtenir davantage de détails : nom du produit, prix, quantité, etc.
+Supposons que l'ajout du produit au panier se fasse d'un clic. Pour mesurer le taux de conversion de votre site e-commerce, vous pouvez configurer GA4 afin que ce clic précis soit enregistré comme une conversion.
+
+![Fonctionnement des balises d'analytique](../../../images/analytics-tags-en.png "Fonctionnement des balises d'analytique")
+
+Vous pourrez ensuite créer un rapport Google Analytics qui récapitule tous les événements du type « produit ajouté au panier » sur votre site.
+
+Et voilà : des données !
+
+### 2. Créer des promotions personnalisées pour vos clients potentiels avec les balises de remarketing
+
+Imaginons maintenant que notre utilisatrice n'achète rien et se rende sur un autre site, qui affiche des bannières publicitaires. Comme par hasard, ces bannières font la promotion de nos produits ! De la magie ? Des espions du FBI ? Non : tout cela fonctionne grâce à un **pixel de remarketing**.
+
+Lorsqu'elle visite notre site (site A), le pixel de remarketing se déclenche. Il envoie une requête à un réseau publicitaire et signale la présence de notre utilisatrice sur le site. Le plus souvent, cette information est enregistrée dans un cookie du navigateur, mais de nouvelles techniques d'identification sont de plus en plus courantes, notamment pour reconnaître un utilisateur sur plusieurs appareils (ordinateur, téléphone, tablette, etc.).
+
+Puis, lorsque l'utilisatrice arrive sur le nouveau site (site B, celui de l'annonceur), une autre balise se déclenche et envoie des informations la concernant au réseau publicitaire. Celui-ci répond en substance : « Je reconnais cette personne dans ma base de données ; voici des produits susceptibles de l'intéresser. » Le choix des produits dépend de l'historique de navigation de l'utilisatrice et des annonceurs qui ont payé pour cibler des personnes semblables.
+
+![Fonctionnement des balises de remarketing](../../../images/remarketing-tags-en.png "Fonctionnement des balises de remarketing")
+
+### 3. Vous voulez savoir si vos efforts marketing portent leurs fruits ? Découvrez les balises de conversion
+
+Enfin, notre utilisatrice prend une décision : elle clique sur notre bannière séduisante et achète un produit sur notre site.
+Un nouveau pixel se déclenche : c'est une **balise de conversion**. Elle envoie un message au réseau publicitaire pour lui signaler que notre utilisatrice a effectué un achat.
+
+Cela a deux conséquences :
+
+1. Sur le site du réseau publicitaire et dans Google Analytics, nous pouvons consulter le taux de conversion de notre campagne.
+2. Le réseau publicitaire utilise ces données pour calculer la facture qui nous sera présentée.
+
+![Fonctionnement des balises de conversion](../../../images/conversion-tags-en.png "Fonctionnement des balises de conversion")
+
+À titre d'exemple, vous trouverez les détails du pixel de conversion Facebook ici : [Le pixel Facebook : optimiser vos publicités et créer des audiences](https://www.facebook.com/business/learn/facebook-ads-pixel).
+
+### Mais ce n'est pas tout…
+
+D'autres balises permettent d'ajouter des fonctionnalités à votre site, comme des tests A/B (avec [Google Optimize](https://optimize.google.com/optimize/home/), par exemple) ou des discussions avec les clients (comme [LivePerson](https://www.liveperson.com/)).
+Je ne les détaillerai pas dans cet article : ce ne sont pas vraiment des balises marketing, mais plutôt des balises fonctionnelles.
+
+## Pour aller plus loin : les technologies utilisées par les balises marketing
+
+Les balises marketing sont généralement écrites en JavaScript et tirent parti du fonctionnement des navigateurs web. Leur mise en œuvre est un vaste sujet qui peut devenir très complexe, très rapidement.
+
+Continuez à lire le blog pour découvrir comment créer et gérer des balises !

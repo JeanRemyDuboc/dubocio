@@ -1,0 +1,54 @@
+---
+layout: ../../../layouts/BlogLayout.astro
+title: "Le chaînage optionnel en JavaScript, avec une pizza 🍕"
+pubDate: 2022-10-27
+translationUrl: /blog/optional_chaining
+---
+
+<div class="centre">
+![](../../../images/pizza.png)
+</div>
+
+Pour explorer un objet en JavaScript, il faut parfois accéder à plusieurs propriétés imbriquées, autrement dit « chaîner » les propriétés.
+Prenons ce délicieux objet :
+
+```js
+const pizzaOptions = {
+    margarita: {
+        toppings: ['tomatoe sauce','cheese'],
+        availableSizes: ['small','medium','large']
+    },
+    pepperoni: {
+        toppings: ['tomatoe sauce','cheese','pepperoni],
+        availableSizes: ['small','medium','large']
+    },
+    threecheeses: {
+        toppings: ['tomatoe sauce','cheddar', 'mozarella','parmesan']
+    }
+}
+```
+
+Vous voulez peut-être récupérer les garnitures d'une pizza barbecue qui n'existe pas. Vous obtiendrez alors une erreur :
+
+```js
+pizzaOptions.barbecue.toppings
+// renvoie : TypeError: Cannot read properties of undefined {reading 'toppings'}
+```
+
+Avec le **chaînage optionnel**, vous pouvez indiquer à JavaScript ou TypeScript de chercher les garnitures de cette pizza, mais de renvoyer simplement `undefined` si elle n'existe pas :
+
+```js
+pizzaOptions.barbecue?.toppings
+// renvoie simplement 'undefined'
+```
+
+Si une valeur existe pour `toppings`, elle sera renvoyée normalement :
+
+```js
+pizzaOptions.margarita.toppings
+// renvoie la valeur attendue : ['tomatoe sauce','cheese']
+```
+
+Voilà ! Le chaînage optionnel est très utile lorsqu'on ne sait pas avec certitude quelles données sont présentes et que l'absence de valeur ne pose pas de problème.
+
+Consultez la [documentation MDN](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Optional_chaining) pour en savoir plus.

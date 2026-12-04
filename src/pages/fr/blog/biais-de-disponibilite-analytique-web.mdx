@@ -1,0 +1,43 @@
+---
+layout: ../../../layouts/BlogLayout.astro
+title: "La partie cachée de l'iceberg : comprendre le biais de disponibilité en analytique web"
+pubDate: 2021-12-11
+translationUrl: /blog/availability_bias
+---
+
+Quand des données importantes nous échappent, nous ne voyons qu'une partie de la réalité et notre vision du monde est dangereusement incomplète. Il est facile de commettre des erreurs fondamentales dans une analyse : c'est ce qu'on appelle un biais de sélection.
+
+Le biais de disponibilité, par exemple, est un type de biais de sélection qui apparaît lorsque nous accordons trop d'importance aux données immédiatement accessibles dans notre environnement et supposons, à tort, qu'elles représentent le monde dans son ensemble.
+
+Prenons un exemple et voyons quelles leçons utiles en tirer pour nos analyses.
+
+<div class="centre">
+![](../../../images/iceberg.png)
+</div>
+
+## Comment démoraliser le service client avec des ventes record : Marc au service après-vente
+
+Marc rentra chez lui tard ce soir-là, pour la troisième fois de la semaine, abattu. Il était désormais convaincu que la nouvelle gamme de lave-linge fabriquée par ACME, son employeur, était mauvaise, probablement la pire du marché. Il devait le savoir : depuis un mois, il passait ses journées à calmer des clients en colère, immobilisés par une machine en panne, parfois pour la deuxième ou troisième fois. Marc voulait sincèrement les aider, mais il était maintenant persuadé que la qualité du produit était insuffisante.
+
+Le lendemain, pendant la pause-café, il discuta un instant avec Sabine, sa collègue du marketing. « Nous allons faire un excellent trimestre, lui dit-elle avec enthousiasme : les nouvelles machines ont beaucoup de succès. » « Tu plaisantes ? Elles sont toutes en panne, le service client croule sous les appels ! Cette gamme nous ruine ! »
+
+Quelques mois plus tard, la prédiction de Sabine se vérifia : les nouvelles machines avaient effectivement rencontré un grand succès, et les ventes avaient quadruplé. On découvrit même que le taux de retour au service après-vente était deux fois inférieur à celui du modèle précédent ! Les nouvelles machines étaient en réalité deux fois plus fiables. Alors, que s'était-il passé ?
+
+ACME avait quadruplé ses ventes et la proportion de machines défectueuses avait été divisée par deux. Le résultat était excellent dans l'ensemble, mais à l'échelle de Marc, cela représentait tout de même deux fois plus de pannes à traiter !
+
+Par définition, Marc ne rencontre que les clients dont la machine est défectueuse. À partir des données partielles dont il disposait, il a donc tiré une conclusion erronée : il a supposé que la majorité des machines étaient en panne, alors que c'était l'inverse. Comme il ne connaissait pas les chiffres globaux des ventes, son environnement l'a induit en erreur : il a été victime du biais de disponibilité. Les données de Marc manquaient d'un contexte essentiel. Sabine, en revanche, avait accès à des données plus représentatives de la tendance générale.
+
+Il faut noter que le phénomène inverse aurait aussi pu se produire : si ACME avait vendu quatre fois moins de machines de cette nouvelle gamme, mais que celles-ci étaient tombées deux fois plus souvent en panne, Marc aurait pu se réjouir de voir très peu de retours au service après-vente, tandis que Sabine se serait inquiétée des ventes décevantes.
+
+## Biais de disponibilité et analytique web : les bonnes questions pour éviter les pièges courants
+
+Quand on analyse les performances d'un site web, il est facile de devenir victime du biais de disponibilité, comme Marc.
+
+Voici quelques pistes pour éviter ce piège :
+
+- Les utilisateurs de votre site ne représentent pas toute la population. Qu'est-ce qui les distingue ? Pourquoi viennent-ils sur votre site plutôt qu'un autre ?
+- Si vos clients remarquent des problèmes sur votre site et s'en plaignent, ces plaintes indiquent-elles un problème systémique ou un incident isolé ? Effectuez une analyse des causes racines pour comprendre précisément ce qui s'est passé.
+- À l'inverse, si vous ne recevez aucune plainte, est-ce parce qu'il n'y a pas de problème, ou parce que les utilisateurs quittent votre application sans vous signaler leur mauvaise expérience ? Vérifiez le taux de rebond et repérez les pages clés où les abandons sont nombreux. Vous pourriez découvrir et corriger des bugs critiques ou des problèmes de conception.
+- Replacez toujours les fortes variations de données dans leur contexte. Si le nombre de conversions augmente rapidement, est-ce dû à une promotion, à une période de l'année traditionnellement plus active, à une nouvelle version du site, à un correctif de bug, etc. ? Si possible, comparez les chiffres d'une année sur l'autre. Votre dernier record de ventes est peut-être moins impressionnant qu'il n'y paraît. De même, une baisse soudaine et inattendue n'indique pas forcément un problème grave : il peut s'agir d'un ajustement tout à fait normal.
+
+Avez-vous déjà été trompé par le biais de disponibilité ? Que faites-vous pour éviter ce problème dans vos analyses ? Racontez-nous votre expérience dans les commentaires !

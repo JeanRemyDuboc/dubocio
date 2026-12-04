@@ -1,0 +1,138 @@
+---
+layout: ../../../layouts/BlogLayout.astro
+title: "Utiliser GTM dans une application Vue 3, partie 2 : gérer les événements de la data layer"
+pubDate: 2023-05-22
+translationUrl: /blog/gtm_vue_part_2
+---
+
+<div class="centre">
+![](../../../images/vue-gtm.png)
+</div>
+
+Dans [l'article précédent](/fr/blog/gtm-vue-3-configuration-de-base), je vous ai montré la configuration de base de GTM dans une application Vue.js.
+Voyons maintenant comment [vue-gtm](https://github.com/gtm-support/vue-gtm) met à jour la data layer à chaque chargement de page. Nous ajouterons ensuite un titre à chaque page à l'aide du routeur Vue.js.
+Nous verrons également comment enregistrer tout type d'événement dans la data layer avec [vue-gtm](https://github.com/gtm-support/vue-gtm).
+
+Vous trouverez le code source complet dans ce projet GitHub : https://github.com/JeanRemyDuboc/vue-gtm/tree/Part-2.
+
+## Comment vue-GTM déclenche un événement `pageview` avec le routeur Vue.js
+
+Lors de l'initialisation de notre application dans `main.ts`, nous avons ajouté le routeur à la configuration :
+
+```typescript
+app.use(router)
+```
+
+Nous avons ensuite configuré l'application avec une nouvelle instance de [vue-gtm](https://github.com/gtm-support/vue-gtm) :
+
+```typescript
+app.use(
+  createGtm({
+    id: "GTM-xxxx",
+    vueRouter: router
+  })
+)
+```
+
+Une fois cette configuration ajoutée, vue-gtm met à jour la data layer avec un nouvel événement chaque fois qu'une nouvelle page est affichée dans le navigateur. Mais comment cela fonctionne-t-il ?
+
+Examinons le module [`@gtm-support/core`](https://github.com/gtm-support/core), premier élément de base de vue-gtm. Dans le fichier [`/src/gtm-support.ts`](https://github.com/gtm-support/core/blob/main/src/gtm-support.ts), une fonction appelée `trackView()` sert à suivre les pages vues. Elle reçoit deux paramètres : le nom de la page (`screenName`) et son chemin (`path`).
+
+Plus loin dans la fonction, la data layer est récupérée depuis le contexte `window` :
+
+```typescript
+const dataLayer: DataLayerObject[] = (window.dataLayer =
+        window.dataLayer ?? []);
+```
+
+La fonction déclenche ensuite `dataLayer.push` avec les paramètres nécessaires :
+
+```typescript
+  dataLayer.push({
+	...additionalEventData,
+	event: this.options.trackViewEventProperty ?? 'content-view',
+	'content-name': path,
+	'content-view-name': screenName,
+  });
+```
+
+`trackView()` est appelée dans `@gtm-support/vue-gtm/index.js`, dans la méthode `afterEach()` du routeur. Consultez la [documentation du routeur Vue.js](https://router.vuejs.org/api/interfaces/Router.html#Methods-afterEach) pour en savoir plus sur `afterEach()`.
+Notez l'ajout de `additionalEventData`, qui permet d'ajouter des propriétés personnalisées à chaque route (voir la [documentation](https://github.com/gtm-support/vue-gtm#sync-gtm-with-your-router)).
+
+À chaque changement de route dans Vue, cela revient à exécuter manuellement le code suivant :
+
+```javascript
+dataLayer.push({
+	event: 'content-view',
+	content-name: <path of the route>,
+	content-view-name: <name of the route>
+})
+```
+
+Par défaut, le nom de l'événement ajouté à la data layer est `content-view`. Il peut être modifié dans la configuration à l'aide du paramètre `trackViewEventProperty`, par exemple :
+
+```typescript
+app.use(
+  createGtm({
+    id: "GTM-T3BRZPM",
+    vueRouter: router,
+    trackViewEventProperty: 'page-load'
+  })
+)
+```
+
+Avec cette nouvelle configuration, lorsque nous accédons à `/about`, le code déclenché équivaut à :
+
+```typescript
+dataLayer.push({
+	event: 'page-load',
+	content-name: "/about",
+	content-view-name: "About"
+})
+```
+
+## Mettre à jour les titres de page avec le routeur Vue.js
+
+Lorsqu'on navigue dans l'application Vue, la balise `<title>` ne change pas. Elle est définie en dur dans `index.html`. Sans titre distinct, il sera difficile d'identifier chaque page dans Google Analytics, et un titre explicite est aussi préférable pour les utilisateurs.
+Modifions donc cette balise dynamiquement à l'aide du routeur Vue. L'objectif est de reprendre la valeur `name` de chaque route et de l'inscrire dans `<title>` à chaque changement de page.
+
+Pour cela, nous utilisons la méthode [beforeEach](https://router.vuejs.org/api/interfaces/Router.html#Methods-beforeEach). Comme son nom l'indique, elle s'exécute avant le chargement de chaque route. Nous pouvons alors définir une nouvelle valeur pour `<title>` à partir de la propriété `name` de la route qui vient d'être chargée.
+Ajoutez le code suivant dans `main.ts` :
+
+```typescript
+router.beforeEach((to, from, next) => {
+  // Get the page title from the route's 'name' attribute (if it exists)
+  if(typeof to.name === "string"){
+    const title = to.name
+    // If the route has a title, set it as the page title of the document/page
+    if (title) {
+      document.title =  title
+    }
+  }
+  // Continue resolving the route
+  next()
+})
+```
+
+Et voilà : la navigation est terminée !
+
+## Ajouter un événement personnalisé à la data layer
+
+Si l'application permet d'autres interactions, nous devrons les suivre manuellement.
+Imaginons que les utilisateurs puissent s'inscrire. Une fois l'inscription terminée, nous pouvons déclencher l'événement `login`, qui fait partie des [événements recommandés dans GA4](https://support.google.com/analytics/answer/9267735?hl=fr).
+
+Rien de plus simple : utilisons `useGtm` et sa méthode `trackEvent` (semblable à `trackView`) :
+
+```typescript
+import { useGtm } from '@gtm-support/vue-gtm';
+
+const gtm = useGtm()
+// Exemple de déclenchement d'un événement de connexion, après celle-ci
+gtm.trackEvent({
+  event: 'login'
+})
+```
+
+Vous pouvez utiliser ce déclencheur pour les pages vues ou ailleurs dans l'application. Consultez [mon exemple](https://github.com/JeanRemyDuboc/vue-gtm/blob/Part-2/src/views/AboutView.vue).
+
+Et voilà ! Vous pouvez maintenant suivre les événements de votre application Vue avec Google Tag Manager. Il ne vous reste qu'à configurer Google Analytics dans Google Tag Manager et à ajouter une bannière de consentement au RGPD.

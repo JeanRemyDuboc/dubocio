@@ -1,0 +1,142 @@
+---
+layout: ../../../layouts/BlogLayout.astro
+title: "Comprendre les dimensions par défaut dans Google Analytics 4"
+pubDate: 2022-11-09
+translationUrl: /blog/default_dimensions_ga4
+---
+
+# Qu'est-ce qu'une dimension dans GA4 ? Quelques exemples
+
+Google Analytics est un outil conçu pour collecter des données. Pour savoir ce que représentent ces données, nous utilisons des dimensions.
+Par exemple, lorsqu'un utilisateur consulte une page web, Google Analytics mesure les dimensions suivantes :
+- l'URL de la page ;
+- le jour et l'heure ;
+- la localisation de l'utilisateur, répartie en plusieurs dimensions : continent, pays, ville, etc. ;
+- éventuellement, les dimensions qui décrivent la source d'origine de l'utilisateur (campagne, support, etc.) ;
+- et ainsi de suite.
+
+Petit rappel : dans GA4, contrairement à Universal Analytics, une consultation de page est représentée par un événement.
+
+Voyons maintenant comment visualiser ces dimensions dans les rapports GA4.
+
+# Utiliser les dimensions dans les rapports GA4
+
+Les rapports fournis par défaut dans GA4 servent simplement à consulter les dimensions disponibles, regroupées par catégorie. Prenons, par exemple, le rapport « Acquisition d'utilisateurs » :
+
+![Capture d'écran du rapport d'acquisition des utilisateurs dans GA4](../../../images/user-acquisition-ga4.png)
+
+Dans ce rapport, les valeurs d'une dimension d'acquisition sont présentées sur une ligne : le *regroupement de canaux par défaut du premier utilisateur*. Cette dimension représente le canal de la première interaction avec un utilisateur : recherche naturelle (Organic Search), recherche payante (Paid Search), trafic direct, etc.
+Les colonnes présentent les différentes *mesures* associées à cette dimension : nombre de nouveaux utilisateurs, sessions avec engagement, conversions, etc.
+
+Le rapport sur l'acquisition permet de consulter ces mêmes mesures pour d'autres dimensions : source de la première interaction, premier groupe d'annonces de l'utilisateur, et bien d'autres.
+
+Il permet ainsi d'identifier les techniques d'acquisition et de promotion les plus efficaces. Nous pouvons répondre à des questions comme : quelle est ma campagne promotionnelle la plus efficace ? Le trafic naturel génère-t-il plus de conversions que les campagnes promotionnelles ?
+
+## Dimensions secondaires
+
+Vous pouvez également ajouter des dimensions secondaires pour répartir les dimensions en sous-catégories :
+
+![Dimension secondaire dans un rapport GA4](../../../images/secondary-dimension-ga4.png)
+
+Dans l'exemple ci-dessous, les utilisateurs sont d'abord regroupés selon le regroupement par défaut, puis par pays (le pays est la dimension secondaire) :
+
+![Rapport par regroupement par défaut et par pays](../../../images/grouping-country-ga4.png)
+
+N'hésitez pas à explorer les autres rapports pour découvrir les nombreuses dimensions disponibles.
+
+# Quelques dimensions par défaut à connaître dans GA4
+
+Google Analytics 4 fournit une grande variété de dimensions par défaut. Vous en trouverez la liste complète dans la [documentation officielle de Google](https://support.google.com/analytics/answer/9143382).
+Voici quelques-unes de ces dimensions.
+
+## D'où viennent vos utilisateurs ? Dimensions d'attribution et sources de trafic
+
+Les dimensions d'attribution et de source de trafic permettent d'identifier les utilisateurs et les sessions selon des critères tels que :
+- les campagnes marketing utilisées pour l'acquisition ;
+- le support d'acquisition (e-mail, CPC, etc.) ;
+- la source (l'éditeur ou la source d'inventaire à l'origine du trafic) ;
+- les données liées à Google Ads ou à Search Ads 360 :
+  - nom du compte ;
+  - groupe d'annonces ;
+  - mot-clé ;
+  - requête ;
+- les données liées aux créations de [Google Display & Video 360](https://support.google.com/displayvideo#topic=9059505).
+
+Les dimensions d'attribution sont définies au niveau de l'utilisateur, tandis que les dimensions de source de trafic sont définies au niveau de l'utilisateur et de la session.
+
+## Comprendre vos visiteurs : données démographiques, géographiques et appareils
+
+Pour mieux servir nos clients, nous devons savoir qui ils sont. Les identifier selon certains critères nous aide à vérifier si notre application s'adresse aux bonnes personnes, à comprendre comment des personnes d'horizons différents l'utilisent, à comparer des populations, et bien plus encore.
+
+Par exemple, vous pouvez utiliser les dimensions démographiques estimées automatiquement par Google après avoir [activé Google Signals](https://support.google.com/analytics/answer/7532985) :
+
+- âge ;
+- genre ;
+- centres d'intérêt.
+
+L'origine géographique des visiteurs est mesurée par les dimensions par défaut suivantes :
+
+- ville / identifiant de ville ;
+- continent et sous-continent / identifiant M49 du sous-continent ;
+- pays / code ISO 3166 du pays ;
+- région / identifiant de région.
+
+Nous pouvons aussi connaître les types de plateformes utilisées pour consulter notre application. C'est très utile pour offrir la meilleure expérience possible. Par exemple, si 90 % de nos visiteurs utilisent une tablette à faible résolution d'écran, nous pourrons optimiser l'application pour cette configuration ou chercher à comprendre pourquoi les utilisateurs la préfèrent, ce qui pourrait révéler un problème sur les autres plateformes.
+Voici les dimensions relatives aux plateformes et appareils à prendre en compte :
+
+- navigateur ;
+- appareil ;
+- catégorie d'appareil (mobile, tablette ou ordinateur) ;
+- système d'exploitation ;
+- plateforme (« Android », « iOS » et « Web ») ;
+- résolution de l'écran.
+
+**Remarque importante** : assurez-vous d'obtenir le consentement des utilisateurs avant d'enregistrer ce type de données personnelles, au moyen des outils adaptés au RGPD.
+
+## Comprendre les actions de vos utilisateurs : événements, pages/écrans et cycle de vie
+
+Passons maintenant aux actions effectuées dans notre application.
+Pour les événements, nous disposons de deux dimensions clés :
+
+- nom de l'événement ;
+- indication précisant si l'événement est une conversion (« true » s'il s'agit d'une [conversion](https://support.google.com/analytics/answer/9267568)).
+
+Pour savoir sur quel type de page ou d'écran se trouvent les utilisateurs, nous pouvons notamment consulter les dimensions suivantes :
+
+- emplacement de la page (URL ou écran) ;
+- référent de la page (page précédente du parcours, sur votre site ou ailleurs) ;
+- titre de la page.
+
+Les **mesures d'engagement** servent à mesurer des éléments tels que le temps passé sur une page.
+
+Enfin, pour savoir si les visiteurs sont fidèles et reviennent souvent sur l'application, les dimensions du type « cycle de vie de l'utilisateur » incluent :
+
+- date de la première session ;
+- date de la première visite ;
+- date de la dernière activité ;
+- date du premier achat ;
+- date du dernier achat.
+
+## Mesurer les performances commerciales de votre application : dimensions e-commerce
+
+Enfin, si vous avez un site de commerce en ligne, Google Analytics fournit de nombreuses dimensions pour décrire les produits vendus, par exemple :
+- devise ;
+- marque de l'article ;
+- catégorie de l'article (avec cinq niveaux de hiérarchie pour les sous-catégories) ;
+- code de réduction de l'article ;
+- identifiant de l'article ;
+- nom de l'article ;
+- prix local de l'article ;
+- niveau de livraison (transport routier, aérien, livraison le lendemain, etc.) ;
+- montant des taxes ;
+- identifiant de transaction ;
+- etc.
+
+# Activation et suivi des dimensions
+
+Pour créer des rapports adaptés à vos besoins, vous devrez activer et tester les dimensions nécessaires. Certaines sont activées et renseignées par défaut ; d'autres doivent être activées d'une manière particulière selon les données collectées.
+Consultez la [documentation Google](https://support.google.com/analytics/answer/9143382?hl=fr) pour savoir comment activer chaque dimension.
+
+Pour voir en un coup d'œil les dimensions disponibles dans votre propriété, utilisez l'[explorateur de dimensions et de mesures de Google](https://ga-dev-tools.web.app/ga4/dimensions-metrics-explorer/).
+
+Quelles dimensions utilisez-vous dans vos rapports Google Analytics, et pourquoi ? N'hésitez pas à partager votre expérience !

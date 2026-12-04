@@ -1,0 +1,102 @@
+---
+layout: ../../../layouts/BlogLayout.astro
+title: "Utiliser GTM dans une application Vue 3, partie 1 : configuration de base"
+pubDate: 2023-03-03
+translationUrl: /blog/gtm_vue_part_1
+---
+
+<div class="centre">
+![](../../../images/vue-gtm.png)
+</div>
+
+Dans cette série, je vais vous montrer comment démarrer la configuration de votre analytique avec [Google Tag Manager](https://tagmanager.google.com/) lorsque vous créez une application monopage avec [Vue.js](https://vuejs.org/). L'objectif est de suivre ce qui se passe dans votre application pour l'améliorer au fil du temps, à l'aide de la data layer et de Google Analytics.
+
+Nous utiliserons TypeScript, mais il devrait être facile d'adapter la plupart des exemples à JavaScript.
+À la fin, vous aurez une application monopage entièrement intégrée à Google Tag Manager, avec le suivi des « pages vues » grâce au routage, une bannière simple de consentement au RGPD et des événements personnalisés envoyés à Google Analytics via Google Tag Manager.
+Ce premier article montre comment créer une application Vue.js simple, puis installer et configurer Google Tag Manager.
+
+Pour commencer, vous aurez besoin des outils habituels du développeur JavaScript moderne :
+- Node ;
+- NPM ou Yarn ;
+- la ligne de commande.
+
+Vue fournit un excellent outil en ligne de commande pour créer un projet avec un minimum d'effort. Pour l'installer, exécutez la commande suivante :
+
+```shell
+npm init vue@latest
+```
+
+Elle lancera l'assistant de création de votre application.
+
+Saisissez le nom du projet, puis :
+- répondez « yes » pour ajouter TypeScript ;
+- choisissez si vous souhaitez prendre en charge JSX (ce n'est pas indispensable pour ce tutoriel, mais cela pourrait vous être utile) ;
+- répondez « yes » pour ajouter Vue Router, nécessaire au développement d'une application monopage (nous y reviendrons) ;
+- ajoutez [Pinia](https://pinia.vuejs.org/) pour la gestion de l'état (facultatif) ;
+- choisissez les autres options comme ci-dessous :
+
+```text
+✔ Project name: … <your-project-name>
+✔ Add TypeScript? … No / Yes
+✔ Add JSX Support? … No / Yes
+✔ Add Vue Router for Single Page Application development? … No / Yes
+✔ Add Pinia for state management? … No / Yes
+✔ Add Vitest for Unit testing? … No / Yes
+✔ Add Cypress for both Unit and End-to-End testing? … No / Yes
+✔ Add ESLint for code quality? … No / Yes
+✔ Add Prettier for code formatting? … No / Yes
+
+Scaffolding project in ./<your-project-name>...
+Done.
+```
+
+Pour créer un autre projet plus tard, exécutez `npm create vue@3` ; le même assistant vous guidera. Consultez la [documentation officielle de Vue](https://vuejs.org/guide/quick-start.html#creating-a-vue-application) pour en savoir plus.
+Nous sommes maintenant prêts à configurer GTM dans notre nouvelle application !
+
+## Créer un conteneur Google Tag Manager
+
+Il vous faut ensuite un conteneur GTM. Suivez les instructions de [Google Tag Manager](https://tagmanager.google.com/) pour en créer un, et notez son identifiant. Cet [excellent article de Julius Fedorovicius](https://www.analyticsmania.com/post/google-tag-manager-id/) explique comment trouver l'identifiant d'un conteneur GTM.
+
+## Installer et configurer Vue GTM
+
+Nous avons maintenant une application monopage très simple. Rendez-vous dans son dossier racine et lancez `npm run dev` pour l'afficher dans votre navigateur.
+
+<div class="max-w-2xl">
+  ![](../../../images/vue_default_page.png)
+</div>
+
+## Configuration
+
+Configurons maintenant notre application pour qu'elle envoie des données à notre conteneur GTM.
+Ouvrez `main.ts` et modifiez-le comme suit :
+
+```javascript
+import { createApp } from 'vue'
+import { createPinia } from 'pinia'
+import { createGtm } from '@gtm-support/vue-gtm';
+
+import App from './App.vue'
+import router from './router'
+
+import './assets/main.css'
+
+const app = createApp(App)
+
+app.use(createPinia())
+app.use(router)
+app.use(
+  createGtm({
+    id: "<Your GTM ID>",
+    vueRouter: router
+  })
+)
+app.mount('#app')
+```
+
+Les références à Pinia sont bien sûr facultatives.
+
+C'est la configuration la plus simple de GTM dans une application Vue. Nous connectons l'application à une instance de `createGtm` avec deux options :
+- l'identifiant GTM mentionné plus tôt, qui relie notre compte GTM à l'application ;
+- une référence au routeur utilisé, qui indique que nous suivons les pages vues à l'aide du routeur Vue (`vueRouter: router`). Pour voir sa configuration, ouvrez `router/index.ts`.
+
+Il existe plusieurs autres options : nous les découvrirons dans [le prochain article](/fr/blog/gtm-vue-3-evenements-data-layer).
