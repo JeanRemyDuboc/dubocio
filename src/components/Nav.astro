@@ -15,8 +15,9 @@ const staticTranslations = new Map([
 const fallbackEnglishPath = isFrench ? pathname.replace(/^\/fr(?=\/|$)/, '') || '/' : pathname
 const alternatePath = translationUrl ?? staticTranslations.get(pathname) ?? (isFrench ? fallbackEnglishPath : `/fr${pathname}`)
 ---
-<nav>
-<ul class="flex pb-quarter">
+<nav class="flex items-baseline">
+<span class="mr-2 whitespace-nowrap text-md">J.R. Duboc |</span>
+<ul class="flex flex-1 pb-quarter">
   <li><a href={isFrench ? '/fr' : '/'} class="block pr-1">{isFrench ? 'Accueil' : 'Home'}</a></li>
   <li><a href={isFrench ? '/fr/a-propos' : '/about'} class="block pl-3">{isFrench ? 'À propos' : 'About'}</a></li>
   <li><a href={isFrench ? '/fr/blog' : '/blog'} class="block pl-3">{isFrench ? 'Articles' : 'Articles'}</a></li>
