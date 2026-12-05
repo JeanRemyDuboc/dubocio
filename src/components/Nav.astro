@@ -15,13 +15,13 @@ const staticTranslations = new Map([
 const fallbackEnglishPath = isFrench ? pathname.replace(/^\/fr(?=\/|$)/, '') || '/' : pathname
 const alternatePath = translationUrl ?? staticTranslations.get(pathname) ?? (isFrench ? fallbackEnglishPath : `/fr${pathname}`)
 ---
-<nav class="flex items-baseline">
-<span class="mr-2 whitespace-nowrap text-md">J.R. Duboc |</span>
-<ul class="flex flex-1 pb-quarter">
+<nav class="flex flex-col md:flex-row items-baseline">
+<h1 class="font-bold mr-2 whitespace-nowrap text-md">J.R. Duboc <span class="invisible md:visible">|</span></h1>
+<ul class="block flex flex-1 pb-quarter">
   <li><a href={isFrench ? '/fr' : '/'} class="block pr-1">{isFrench ? 'Accueil' : 'Home'}</a></li>
   <li><a href={isFrench ? '/fr/a-propos' : '/about'} class="block pl-3">{isFrench ? 'À propos' : 'About'}</a></li>
   <li><a href={isFrench ? '/fr/blog' : '/blog'} class="block pl-3">{isFrench ? 'Articles' : 'Articles'}</a></li>
-  <li class="ml-auto">
+  <li class="ml-auto absolute right-5 top-5">
     <a href={alternatePath} class="block pl-3 text-sm" lang={isFrench ? 'en' : 'fr'}>
       {isFrench ? 'English' : 'Français'}
     </a>
